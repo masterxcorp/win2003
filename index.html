@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~*~ MasterXcorp 2003 ~*~ - Microsoft Internet Explorer</title>
+    <!-- Bootstrap 5.3 CSS para grilla y estructura semántica -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           ESTILOS WINDOWS XP (TEMA LUNA AZUL) + IE 6.0 (2003)
+           ========================================================= */
+        :root {
+            --xp-blue-top: #0058ee;
+            --xp-blue-mid: #3593ff;
+            --xp-blue-bot: #0046c7;
+            --xp-blue-border: #003c74;
+            --xp-toolbar-bg: #ece9d8;
+            --xp-panel-bg: #d6dff7;
+            --xp-panel-header: linear-gradient(90deg, #ffffff 0%, #c6d3f7 100%);
+            --xp-link: #215dc6;
+        }
+
+        body {
+            /* Fondo clásico simulando el escritorio Bliss de Windows XP */
+            background: linear-gradient(180deg, #245edb 0%, #63a2ff 45%, #8ac454 46%, #458a24 100%);
+            background-attachment: fixed;
+            color: #000000;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            margin: 0;
+            padding: 15px 10px 60px 10px;
+            min-height: 100vh;
+        }
+
+        .font-tahoma { font-family: Tahoma, Verdana, Arial, sans-serif; }
+        .font-verdana { font-family: Verdana, Geneva, Tahoma, sans-serif; }
+        .font-comic { font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif; }
+
+        /* Marco principal de la ventana de Internet Explorer 6 */
+        .ie6-window {
+            background-color: var(--xp-toolbar-bg);
+            border: 3px solid #0055ea;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+
+        /* Barra de título clásica de Windows XP Luna */
+        .xp-titlebar {
+            background: linear-gradient(180deg, #0058ee 0%, #3593ff 8%, #288eff 40%, #127dff 88%, #036ffc 93%, #0046c7 100%);
+            color: #ffffff;
+            font-family: "Trebuchet MS", Tahoma, sans-serif;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 5px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.6);
+            user-select: none;
+        }
+
+        /* Botones de control de ventana XP (_, □, X) */
+        .xp-ctrl-btn {
+            width: 21px;
+            height: 21px;
+            border: 1px solid #fff;
+            border-radius: 3px;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 2px;
+            background: linear-gradient(180deg, #3a85f7 0%, #0e58d8 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+        .xp-ctrl-btn:hover { filter: brightness(1.15); }
+        .xp-ctrl-close {
+            background: linear-gradient(180deg, #e86c51 0%, #d4381c 100%);
+        }
+
+        /* Barras de herramientas de IE 6.0 */
+        .ie6-menubar {
+            background-color: var(--xp-toolbar-bg);
+            border-bottom: 1px solid #d4d0c8;
+            padding: 2px 8px;
+            font-size: 0.78rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ie6-menubar span {
+            padding: 2px 6px;
+            cursor: pointer;
+        }
+        .ie6-menubar span:hover {
+            background-color: #316ac5;
+            color: #ffffff;
+        }
+
+        .ie6-toolbar {
+            background: linear-gradient(180deg, #f5f4ee 0%, #e4e1d4 100%);
+            border-bottom: 1px solid #aba698;
+            padding: 4px 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+        }
+        .ie6-tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 6px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            cursor: pointer;
+            background: transparent;
+            color: #000;
+        }
+        .ie6-tool-btn:hover {
+            border: 1px solid #316ac5;
+            background: rgba(49, 106, 197, 0.12);
+        }
+
+        .ie6-addressbar {
+            background-color: var(--xp-toolbar-bg);
+            border-bottom: 1px solid #aba698;
+            padding: 4px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+        }
+        .ie6-url-box {
+            background: #ffffff;
+            border: 1px solid #7f9db9;
+            padding: 2px 6px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 0.8rem;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        /* Área de la página web (Viewport) */
+        .ie6-viewport {
+            background-color: #e8effc;
+            background-image: linear-gradient(180deg, #cfdcf5 0%, #ffffff 280px);
+            border-top: 2px inset #808080;
+            padding: 15px;
+            min-height: 550px;
+        }
+
+        /* Banner estilo Portal Web 2003 (MasterXcorp) */
+        .portal-banner {
+            background: linear-gradient(135deg, #003399 0%, #0066cc 55%, #3399ff 100%);
+            border: 2px solid #002266;
+            border-radius: 6px;
+            color: #ffffff;
+            padding: 16px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        /* Cajas de contenido estilo 2003 / Windows XP */
+        .xp-box {
+            background-color: #ffffff;
+            border: 1px solid #7f9db9;
+            border-radius: 4px 4px 0 0;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+        }
+        .xp-box-header {
+            background: linear-gradient(180deg, #749bf2 0%, #4674dc 100%);
+            color: #ffffff;
+            font-family: Tahoma, Verdana, sans-serif;
+            font-weight: bold;
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .xp-box-header-light {
+            background: var(--xp-panel-header);
+            color: #215dc6;
+            border-bottom: 1px solid #b5c7e3;
+            font-weight: bold;
+            font-size: 0.82rem;
+            padding: 5px 10px;
+        }
+
+        /* Botones estilo Windows XP */
+        .btn-xp {
+            background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d8d2bd 100%);
+            border: 1px solid #003c74;
+            border-radius: 3px;
+            color: #000000;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 0.78rem;
+            padding: 4px 12px;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 #ffffff;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-xp:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #fdf8e8 85%, #f5e2a8 100%);
+            border-color: #e5a722;
+            color: #000000;
+        }
+        .btn-xp:active {
+            background: #dcd8c8;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Marquee estilo 2003 */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            background-color: #fffde1;
+            border: 1px solid #e0c870;
+            padding: 4px 0;
+            font-size: 0.78rem;
+            color: #003399;
+            font-weight: bold;
+        }
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee-scroll 20s linear infinite;
+        }
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Animación de parpadeo sutil */
+        @keyframes blink-anim {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.25; }
+        }
+        .blink { animation: blink-anim 1.2s steps(1, end) infinite; }
+
+        /* Barra de progreso verde clásica de Windows XP */
+        .xp-progress {
+            height: 18px;
+            background-color: #ffffff;
+            border: 1px solid #686868;
+            border-radius: 2px;
+            padding: 2px;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.15);
+        }
+        .xp-progress-bar {
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #28d32f,
+                #28d32f 8px,
+                #ffffff 8px,
+                #ffffff 10px
+            );
+            width: 1%;
+            transition: width 0.3s ease;
+        }
+
+        /* Cuadro de imagen rota clásica de IE 6 */
+        .broken-image-box {
+            width: 100%;
+            min-height: 180px;
+            background-color: #ffffff;
+            border: 1px solid #7f9db9;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 12px;
+            gap: 10px;
+        }
+
+        /* Contador digital */
+        .hit-counter {
+            background-color: #002244;
+            color: #66ff99;
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            font-size: 1.25rem;
+            letter-spacing: 3px;
+            padding: 3px 10px;
+            border: 2px inset #7f9db9;
+            display: inline-block;
+        }
+
+        /* Barra de estado inferior de Internet Explorer 6 */
+        .ie6-statusbar {
+            background-color: var(--xp-toolbar-bg);
+            border-top: 1px solid #aca899;
+            padding: 3px 8px;
+            font-size: 0.72rem;
+            color: #000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Barra de tareas de Windows XP fija abajo */
+        .xp-taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(180deg, #3168d5 0%, #4993e6 8%, #2157d7 18%, #2663e0 90%, #1941a5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 9000;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.3);
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 0.75rem;
+            color: #fff;
+        }
+        .xp-start-btn {
+            background: linear-gradient(180deg, #3a9c3d 0%, #52c355 15%, #379d3a 85%, #236d25 100%);
+            border: none;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+            height: 30px;
+            padding: 0 18px 0 10px;
+            color: #fff;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 2px 0 4px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+        .xp-tray {
+            background: linear-gradient(180deg, #1690eb 0%, #1076d2 100%);
+            border-left: 1px solid #1042af;
+            height: 30px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Modal estilo Windows XP */
+        .xp-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 15px;
+        }
+        .xp-modal-backdrop.show { display: flex; }
+
+        .retro-link {
+            color: var(--xp-link);
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .retro-link:hover { color: #ff6600; }
+
+        /* Badges 88x31 */
+        .badge-88x31 {
+            width: 88px;
+            height: 31px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 8.5px;
+            font-weight: bold;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.05;
+            border: 1px solid #333;
+            color: #fff;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         VENTANA DE INTERNET EXPLORER 6.0 (WINDOWS XP)
+         ===================================================== -->
+    <div class="ie6-window">
+
+        <!-- 1. Barra de título XP -->
+        <div class="xp-titlebar">
+            <div class="d-flex align-items-center gap-2 text-truncate">
+                <span style="font-size: 1rem;">🌐</span>
+                <span class="text-truncate">~*~ MasterXcorp 2003 ~*~ - Microsoft Internet Explorer</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <button class="xp-ctrl-btn" title="Minimizar">_</button>
+                <button class="xp-ctrl-btn" title="Maximizar">□</button>
+                <button class="xp-ctrl-btn xp-ctrl-close" title="Cerrar" onclick="showXpDialog('Internet Explorer', '¿Estás seguro de que quieres cerrar MasterXcorp? Se perderán tus descargas en Kazaa y te desconectarás de MSN Messenger.')">X</button>
+            </div>
+        </div>
+
+        <!-- 2. Barra de menús clásica -->
+        <div class="ie6-menubar">
+            <div>
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span><u>F</u>avoritos</span>
+                <span><u>H</u>erramientas</span>
+                <span>A<u>y</u>uda</span>
+            </div>
+            <div class="fw-bold px-2" style="color: #003399; font-style: italic;">MasterXcorp XP</div>
+        </div>
+
+        <!-- 3. Barra de botones estándar -->
+        <div class="ie6-toolbar">
+            <button class="ie6-tool-btn" onclick="showXpDialog('Atrás', 'No hay páginas anteriores en tu historial de MasterXcorp.')">⬅️ Atrás</button>
+            <button class="ie6-tool-btn" style="opacity: 0.5;">➡️ Adelante</button>
+            <button class="ie6-tool-btn" onclick="showXpDialog('Detener', 'Carga detenida (igual la foto no iba a cargar).')">❌ Detener</button>
+            <button class="ie6-tool-btn" onclick="tryReloadBrokenImage()">🔄 Actualizar</button>
+            <button class="ie6-tool-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">🏠 Inicio</button>
+            <span class="border-end border-secondary mx-1" style="height: 20px;"></span>
+            <button class="ie6-tool-btn" onclick="showXpDialog('Buscar', 'Abriendo panel de búsqueda de MasterXcorp Search...')">🔍 Búsqueda</button>
+            <button class="ie6-tool-btn" onclick="showXpDialog('Favoritos', 'MasterXcorp agregada a tus Favoritos junto a Fotolog y El Rincón del Vago.')">⭐ Favoritos</button>
+        </div>
+
+        <!-- 4. Barra de direcciones -->
+        <div class="ie6-addressbar">
+            <span class="text-muted">Direcci<u>ó</u>n</span>
+            <div class="ie6-url-box">
+                <span>📄</span>
+                <span>http://www.masterxcorp.cl/2003/index.htm</span>
+            </div>
+            <button class="btn-xp py-0" onclick="showXpDialog('MasterXcorp IE', 'Estado: Conectado a Banda Ancha 256 kbps. ¡Ya no se corta Internet cuando llaman por teléfono!')">➡️ Ir</button>
+        </div>
+
+        <!-- =====================================================
+             5. CONTENIDO DE LA PÁGINA WEB (ESTÉTICA 2003)
+             ===================================================== -->
+        <div class="ie6-viewport">
+
+            <!-- Banner Superior -->
+            <header class="portal-banner mb-3 text-center">
+                <div class="small fw-bold text-warning mb-1">
+                    <span class="blink">★ ¡EDICIÓN 2003! ★</span> Bienvenido a MasterXcorp en la Red
+                </div>
+                <h1 class="font-comic fw-bold mb-1" style="font-size: clamp(1.6rem, 3.5vw, 2.3rem); text-shadow: 2px 2px 0px #002266;">
+                    ~*~ MasterXcorp Web 2003 ~*~
+                </h1>
+                <p class="mb-0 small" style="color: #dce9ff;">
+                    MSN Messenger @masterxcorp, Fotolog, música en Kazaa y la gloria de Windows XP
+                </p>
+            </header>
+
+            <!-- Marquee -->
+            <div class="marquee-wrapper mb-3 rounded">
+                <div class="marquee-text">
+                    +++ ¡HOLA A TODOS! MasterXcorp ya tiene banda ancha de 256 kbps +++ Agrégame a MSN Messenger: @masterxcorp +++ Pásate por mi Fotolog y déjame un comentario +++ Escuchando Linkin Park en Winamp 3... +++
+                </div>
+            </div>
+
+            <!-- Grilla principal Bootstrap 5.3 -->
+            <div class="row g-3">
+
+                <!-- COLUMNA IZQUIERDA (Paneles estilo XP) -->
+                <aside class="col-12 col-md-4 col-lg-3">
+                    <nav class="xp-box mb-3">
+                        <div class="xp-box-header">
+                            <span>Tareas de MasterXcorp</span>
+                            <span>▲</span>
+                        </div>
+                        <div class="p-2 d-flex flex-column gap-1" style="background-color: #d6dff7; font-size: 0.8rem;">
+                            <a href="#inicio" class="retro-link text-decoration-none p-1">🏠 Inicio / Portada</a>
+                            <a href="#imagen-rota" class="retro-link text-decoration-none p-1">🖼️ Mi Foto (2.4 MB)</a>
+                            <a href="#sobre-mi" class="retro-link text-decoration-none p-1">😎 Perfil &amp; @masterxcorp</a>
+                            <a href="#descargas" class="retro-link text-decoration-none p-1">💾 Descargas 2003</a>
+                            <a href="#guestbook" class="retro-link text-decoration-none p-1">📖 Libro de Visitas</a>
+                        </div>
+                    </nav>
+
+                    <!-- Estado MSN Messenger 6.0 -->
+                    <section class="xp-box mb-3">
+                        <div class="xp-box-header-light">
+                            <span>🟢 MSN Messenger 6.0</span>
+                        </div>
+                        <div class="p-2 text-center" style="font-size: 0.78rem;">
+                            <div class="fw-bold mb-1" style="color: #003399;">@masterxcorp</div>
+                            <div class="text-success fw-bold mb-2">● Conectado (Disponible)</div>
+                            <div class="bg-light border p-1 fst-italic text-muted mb-2" style="font-size: 0.72rem;">
+                                "MasterXcorp en el ciber, @masterxcorp activo..."
+                            </div>
+                            <button class="btn-xp w-100" onclick="showXpDialog('MSN Messenger', '¡Has enviado un ZUMBIDO a @masterxcorp! La ventana empezó a vibrar y sonó el clásico sonido de alerta.')">⚡ Enviar Zumbido</button>
+                        </div>
+                    </section>
+
+                    <!-- Contador -->
+                    <section class="xp-box">
+                        <div class="xp-box-header-light">
+                            <span>🔢 Visitantes</span>
+                        </div>
+                        <div class="p-2 text-center">
+                            <p class="small mb-1 fw-bold">Eres el visitante N°:</p>
+                            <div class="hit-counter" id="hitCounter">015482</div>
+                            <p class="text-muted mt-1 mb-2" style="font-size: 0.68rem;">(MasterXcorp desde mayo de 2003)</p>
+                            <button class="btn-xp w-100" onclick="incrementCounter()">+ Sumar visita</button>
+                        </div>
+                    </section>
+                </aside>
+
+                <!-- COLUMNA DERECHA (Contenido Principal) -->
+                <main class="col-12 col-md-8 col-lg-9">
+
+                    <!-- Bienvenida -->
+                    <article id="inicio" class="xp-box mb-3">
+                        <div class="xp-box-header">
+                            <span>Bienvenidos a MasterXcorp (Optimizado para IE 6.0 y 1024x768)</span>
+                        </div>
+                        <div class="p-3" style="font-size: 0.85rem;">
+                            <h2 class="h6 fw-bold mb-2" style="color: #003399;">¡Qué onda navegante de MasterXcorp 2003!</h2>
+                            <p class="mb-2">
+                                Ya jubilamos el módem de 56k y por fin tenemos <b>Windows XP</b> con ese fondo verde increíble. Ahora podemos chatear por <b>MSN Messenger</b> usando <b>@masterxcorp</b>, bajar canciones por <b>Kazaa</b> (y rezar para que no sean un virus o un audio en ruso), y subir una foto al día en <b>Fotolog</b>.
+                            </p>
+                            <div class="p-2 border rounded" style="background: #f0f4ff; border-color: #b5c7e3 !important; font-size: 0.8rem;">
+                                <b>Dato útil del día:</b> No olvides guardar tus trabajos del colegio en un <b>Disquete 3½</b> o grabarlos en un <b>CD-R</b> con Nero Burning ROM.
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- EL CHISTE DE LA FOTO QUE JAMÁS VA A CARGAR -->
+                    <article id="imagen-rota" class="xp-box mb-3">
+                        <div class="xp-box-header">
+                            <span>🖼️ Foto_Vacaciones_Verano_2003_FINAL.bmp (2.4 MB)</span>
+                        </div>
+                        <div class="p-3">
+                            <h2 class="h6 fw-bold text-danger mb-2">
+                                <span class="blink">●</span> Mi foto exclusiva de vacaciones (¡Imperdible!)
+                            </h2>
+                            <div class="row g-3 align-items-center">
+                                <div class="col-12 col-md-6">
+                                    <div class="broken-image-box" id="brokenImgBox">
+                                        <!-- Ícono clásico de imagen rota de Internet Explorer 6 -->
+                                        <svg width="32" height="36" viewBox="0 0 38 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                                            <rect x="1" y="1" width="36" height="42" fill="#f0f0f0" stroke="#808080" stroke-width="2"/>
+                                            <path d="M27 1L37 11H27V1Z" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+                                            <line x1="8" y1="12" x2="30" y2="34" stroke="#ff0000" stroke-width="4"/>
+                                            <line x1="30" y1="12" x2="8" y2="34" stroke="#ff0000" stroke-width="4"/>
+                                        </svg>
+                                        <div style="font-size: 0.76rem; color: #333;">
+                                            <div class="fw-bold text-danger">No se puede mostrar la imagen</div>
+                                            <div class="text-muted">alt="foto_playa_2003.bmp"</div>
+                                            <div class="mt-2 text-secondary" style="font-size: 0.7rem;">
+                                                C:\Documents and Settings\MasterXcorp\Mis imágenes\vacaciones.bmp
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="p-2 border rounded" style="background: #f9f9f9; font-size: 0.82rem;">
+                                        <p class="fw-bold mb-1" style="color: #003399;">Error de paciencia:</p>
+                                        <p class="mb-2" id="brokenImgMessage">
+                                            Esta foto de <b>2.4 MB</b> está cargando... pero siendo sinceros, <b>jamás va a cargar</b>, ni con banda ancha ni apretando F5.
+                                        </p>
+
+                                        <div id="fakeLoadContainer" class="mb-2 d-none">
+                                            <div class="d-flex justify-content-between" style="font-size: 0.72rem;">
+                                                <span id="fakeLoadText">Descargando imagen...</span>
+                                                <span id="fakeLoadPercent">1%</span>
+                                            </div>
+                                            <div class="xp-progress">
+                                                <div id="fakeLoadBar" class="xp-progress-bar"></div>
+                                            </div>
+                                        </div>
+
+                                        <button class="btn-xp w-100" id="reloadImgBtn" onclick="tryReloadBrokenImage()">
+                                            🔄 Actualizar imagen (F5)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SOBRE MÍ & ENLACES -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-6" id="sobre-mi">
+                            <section class="xp-box h-100">
+                                <div class="xp-box-header-light">
+                                    <span>😎 Sobre MasterXcorp (Ficha 2003)</span>
+                                </div>
+                                <div class="p-2" style="font-size: 0.8rem;">
+                                    <ul class="mb-0 ps-3">
+                                        <li><b>ID:</b> @masterxcorp</li>
+                                        <li><b>PC:</b> Pentium 4 2.0GHz, 256MB RAM</li>
+                                        <li><b>Monitor:</b> CRT 15" pantalla plana (¡un lujo!)</li>
+                                        <li><b>Juego:</b> Counter-Strike 1.6 y GTA Vice City</li>
+                                        <li><b>Fotolog:</b> fotolog.net/masterxcorp</li>
+                                    </ul>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <section class="xp-box h-100">
+                                <div class="xp-box-header-light">
+                                    <span>🔗 Enlaces Recomendados</span>
+                                </div>
+                                <div class="p-2" style="font-size: 0.8rem;">
+                                    <ul class="mb-0 ps-3">
+                                        <li><a href="#sobre-mi" class="retro-link" onclick="showXpDialog('MasterXcorp Portal', 'Abriendo portal de noticias y chat de @masterxcorp.')">Portal MasterXcorp</a></li>
+                                        <li><a href="#sobre-mi" class="retro-link" onclick="showXpDialog('Google 2003', 'Buscando con el buscador nuevo que le está ganando a Altavista...')">Google (¡Nuevo!)</a></li>
+                                        <li><a href="#sobre-mi" class="retro-link" onclick="showXpDialog('Fotolog', 'Lo sentimos, ya alcanzaste el límite de 20 comentarios en este Fotolog de MasterXcorp.')">Fotolog.net</a></li>
+                                        <li><a href="#sobre-mi" class="retro-link" onclick="showXpDialog('El Rincón del Vago', 'Tu tarea escolar lista para copiar y pegar en Word XP.')">El Rincón del Vago</a></li>
+                                    </ul>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- DESCARGAS 2003 -->
+                    <article id="descargas" class="xp-box mb-3">
+                        <div class="xp-box-header">
+                            <span>💾 Descargas Esenciales MasterXcorp para Windows XP</span>
+                        </div>
+                        <div class="p-3">
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6">
+                                    <div class="border rounded p-2 d-flex justify-content-between align-items-center bg-light">
+                                        <div>
+                                            <div class="fw-bold" style="font-size: 0.82rem;">Kazaa Lite K++</div>
+                                            <div class="text-muted" style="font-size: 0.7rem;">klite243.exe (2.8 MB)</div>
+                                        </div>
+                                        <button class="btn-xp" onclick="showXpDialog('Descarga', 'Advertencia: Norton Antivirus detectó que podrías bajar el tema de Linkin Park en formato .exe.')">Bajar</button>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="border rounded p-2 d-flex justify-content-between align-items-center bg-light">
+                                        <div>
+                                            <div class="fw-bold" style="font-size: 0.82rem;">Winamp 2.91</div>
+                                            <div class="text-muted" style="font-size: 0.7rem;">winamp291.exe (2.2 MB)</div>
+                                        </div>
+                                        <button class="btn-xp" onclick="showXpDialog('Descarga', 'It really whips the llama\'s ass! Descarga iniciada a 24 KB/s.')">Bajar</button>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="border rounded p-2 d-flex justify-content-between align-items-center bg-light">
+                                        <div>
+                                            <div class="fw-bold" style="font-size: 0.82rem;">Nero Burning ROM</div>
+                                            <div class="text-muted" style="font-size: 0.7rem;">nero6.exe (19.5 MB)</div>
+                                        </div>
+                                        <button class="btn-xp" onclick="showXpDialog('Descarga', 'Ideal para quemar tus CDs de MP3. ¡No abras nada o se echa a perder el CD!')">Bajar</button>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="border rounded p-2 d-flex justify-content-between align-items-center bg-light">
+                                        <div>
+                                            <div class="fw-bold" style="font-size: 0.82rem;">MSN Messenger 6.0</div>
+                                            <div class="text-muted" style="font-size: 0.7rem;">MsnMsgs.exe (4.8 MB)</div>
+                                        </div>
+                                        <button class="btn-xp" onclick="showXpDialog('Descarga', 'Ahora incluye emoticones animados y soporte para @masterxcorp.')">Bajar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LIBRO DE VISITAS -->
+                    <article id="guestbook" class="xp-box">
+                        <div class="xp-box-header">
+                            <span>📖 Libro de Visitas MasterXcorp (¡Deja tu firma!)</span>
+                        </div>
+                        <div class="p-3">
+                            <form id="guestbookForm" class="mb-3">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-12 col-md-5">
+                                        <input type="text" id="gbName" class="form-control form-control-sm rounded-0 border-secondary" placeholder="Tu Nick (Ej: @masterxcorp)" required>
+                                    </div>
+                                    <div class="col-12 col-md-7">
+                                        <input type="text" id="gbMsg" class="form-control form-control-sm rounded-0 border-secondary" placeholder="Tu mensaje para MasterXcorp..." required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-xp">✍️ Firmar Libro</button>
+                            </form>
+
+                            <div id="guestbookEntries" class="d-flex flex-column gap-2">
+                                <div class="border rounded p-2 bg-light" style="font-size: 0.8rem;">
+                                    <div class="d-flex justify-content-between border-bottom pb-1 mb-1">
+                                        <b style="color: #003399;">@masterxcorp</b>
+                                        <span class="text-muted" style="font-size: 0.7rem;">14/09/2003 - 21:30 hs</span>
+                                    </div>
+                                    <div>¡Buenísima MasterXcorp! Ya te agregué al MSN, pásate por mi Fotolog cuando puedas.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </main>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-3 pt-2 border-top text-center" style="font-size: 0.75rem;">
+                <p class="mb-1 fw-bold" style="color: #003399;">
+                    Mejor visto en Microsoft Internet Explorer 6.0 a 1024x768 · © 2003 MasterXcorp · @masterxcorp
+                </p>
+                <div class="d-flex flex-wrap justify-content-center">
+                    <span class="badge-88x31" style="background: #0055ea;">
+                        <span>MASTERXCORP</span>
+                        <span style="color: #ffff00;">XP READY</span>
+                    </span>
+                    <span class="badge-88x31" style="background: #003399;">
+                        <span>INTERNET</span>
+                        <span style="color: #00ffff;">EXPLORER 6</span>
+                    </span>
+                    <span class="badge-88x31" style="background: #28a745;">
+                        <span>@MASTERXCORP</span>
+                        <span>2003</span>
+                    </span>
+                </div>
+            </footer>
+
+        </div>
+
+        <!-- 6. Barra de estado inferior de Internet Explorer 6 -->
+        <div class="ie6-statusbar">
+            <div class="d-flex align-items-center gap-2">
+                <span>🌐</span>
+                <span id="ieStatusText">Listo</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="border-start border-secondary ps-2">MasterXcorp Net</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         BARRA DE TAREAS DE WINDOWS XP
+         ===================================================== -->
+    <div class="xp-taskbar">
+        <div class="d-flex align-items-center">
+            <button class="xp-start-btn" onclick="showXpDialog('Menú Inicio', 'MasterXcorp - Windows XP Professional (2003).')">
+                <span style="font-size: 1rem;">🪟</span> inicio
+            </button>
+            <div class="ms-2 px-3 py-1 rounded d-none d-sm-block" style="background: #1a4bb3; border: 1px solid #0e3380; font-size: 0.75rem;">
+                🌐 ~*~ MasterXcorp 2003 ~*~
+            </div>
+        </div>
+        <div class="xp-tray">
+            <span title="MSN Messenger @masterxcorp">🟢</span>
+            <span title="Volumen">🔊</span>
+            <span id="xpClock">14:35</span>
+        </div>
+    </div>
+
+    <!-- Modal estilo Windows XP -->
+    <div class="xp-modal-backdrop" id="xpModal" role="dialog" aria-modal="true">
+        <div class="ie6-window" style="max-width: 380px; width: 100%; border-width: 2px;">
+            <div class="xp-titlebar">
+                <span id="xpModalTitle">Aviso de MasterXcorp</span>
+                <button class="xp-ctrl-btn xp-ctrl-close" onclick="closeXpDialog()">X</button>
+            </div>
+            <div class="p-3 bg-white d-flex align-items-start gap-3">
+                <div style="font-size: 1.8rem; line-height: 1;">ℹ️</div>
+                <div style="font-size: 0.85rem;" id="xpModalBody">Mensaje.</div>
+            </div>
+            <div class="p-2 text-center" style="background: #ece9d8; border-top: 1px solid #d4d0c8;">
+                <button class="btn-xp px-4" onclick="closeXpDialog()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        let visitCount = 15482;
+        function incrementCounter() {
+            visitCount++;
+            document.getElementById('hitCounter').textContent = String(visitCount).padStart(6, '0');
+        }
+
+        // Chiste de la imagen que jamás carga
+        let reloadAttempts = 0;
+        function tryReloadBrokenImage() {
+            reloadAttempts++;
+            const loadContainer = document.getElementById('fakeLoadContainer');
+            const loadBar = document.getElementById('fakeLoadBar');
+            const loadPercent = document.getElementById('fakeLoadPercent');
+            const loadText = document.getElementById('fakeLoadText');
+            const message = document.getElementById('brokenImgMessage');
+            const btn = document.getElementById('reloadImgBtn');
+            const status = document.getElementById('ieStatusText');
+
+            loadContainer.classList.remove('d-none');
+            loadBar.style.width = '1%';
+            loadPercent.textContent = '1%';
+            loadText.textContent = 'Conectando a MasterXcorp...';
+            status.textContent = 'Descargando imagen foto_playa_2003.bmp...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                loadText.textContent = '¡Congelado en 1%!';
+                status.textContent = 'Listo (pero con errores en la página)';
+                if (reloadAttempts === 1) {
+                    message.innerHTML = 'Te lo advertí: se quedó clavada en <b>1%</b>. Esta foto <b>jamás va a cargar</b>. Ni en el 2003 ni ahora.';
+                } else {
+                    message.innerHTML = 'Intento N° <b>' + reloadAttempts + '</b>: sigue en <b>1%</b>. Admiro tu fe, pero esta imagen <b>jamás va a cargar</b>.';
+                }
+                btn.disabled = false;
+            }, 900);
+        }
+
+        // Libro de visitas
+        document.getElementById('guestbookForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('gbName');
+            const msgInput = document.getElementById('gbMsg');
+            const name = nameInput.value.trim();
+            const msg = msgInput.value.trim();
+            if (!name || !msg) return;
+
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const fakeDate = `${day}/${month}/2003 - ${hours}:${mins} hs`;
+
+            const entry = document.createElement('div');
+            entry.className = 'border rounded p-2 bg-light';
+            entry.style.fontSize = '0.8rem';
+            entry.innerHTML = `
+                <div class="d-flex justify-content-between border-bottom pb-1 mb-1">
+                    <b style="color: #003399;"></b>
+                    <span class="text-muted" style="font-size: 0.7rem;">${fakeDate}</span>
+                </div>
+                <div class="gb-msg-text"></div>
+            `;
+            entry.querySelector('b').textContent = name;
+            entry.querySelector('.gb-msg-text').textContent = msg;
+
+            document.getElementById('guestbookEntries').prepend(entry);
+            nameInput.value = '';
+            msgInput.value = '';
+            showXpDialog('Libro de Visitas MasterXcorp', '¡Gracias por firmar! Tu mensaje ya aparece en la página.');
+        });
+
+        // Diálogo Windows XP
+        function showXpDialog(title, body) {
+            document.getElementById('xpModalTitle').textContent = title;
+            document.getElementById('xpModalBody').textContent = body;
+            document.getElementById('xpModal').classList.add('show');
+        }
+        function closeXpDialog() {
+            document.getElementById('xpModal').classList.remove('show');
+        }
+
+        // Reloj en la barra de tareas XP
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('xpClock').textContent = `${h}:${m}`;
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+    </script>
+</body>
+</html>
